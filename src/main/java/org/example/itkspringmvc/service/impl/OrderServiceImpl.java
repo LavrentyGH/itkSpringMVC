@@ -8,7 +8,6 @@ import org.example.itkspringmvc.exceptions.OrderNotFoundExceptions;
 import org.example.itkspringmvc.mapper.OrderMapper;
 import org.example.itkspringmvc.model.Orders;
 import org.example.itkspringmvc.repository.OrderRepository;
-import org.example.itkspringmvc.repository.UserRepository;
 import org.example.itkspringmvc.service.OrderService;
 import org.jspecify.annotations.Nullable;
 import org.springframework.data.domain.Page;
@@ -20,13 +19,11 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class OrderServiceImpl implements OrderService {
     private final OrderRepository orderRepository;
-    private final UserRepository userRepository; //чтобы не было циклической зависимости и не делать отдельный класс с общей логикой
     private final OrderMapper orderMapper;
 
     @Override
     @Transactional
     public OrderResponse create(OrderCreateDto orderCreateDto) {
-    //    Users user = userRepository.findById(orderCreateDto.getUsers().getId()).orElseThrow(() -> new UserNotFoundExceptions("User not found"));
         Orders order = new Orders().setUser(orderCreateDto.getUsers());
         orderRepository.save(order);
         return orderMapper.orderToOrderResponse(order);

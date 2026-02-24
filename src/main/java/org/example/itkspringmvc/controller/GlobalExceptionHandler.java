@@ -13,8 +13,8 @@ import java.util.Map;
 @ControllerAdvice
 public class GlobalExceptionHandler {
     @ExceptionHandler(UserNotFoundExceptions.class)
-    public String handleUserNotFoundExceptions(UserNotFoundExceptions userNotFoundExceptions) {
-        return userNotFoundExceptions.getMessage();
+    public ResponseEntity<String> handleUserNotFoundExceptions(UserNotFoundExceptions userNotFoundExceptions) {
+        return ResponseEntity.ok(userNotFoundExceptions.getMessage());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -26,7 +26,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(errors);
     }
     @ExceptionHandler(OrderNotFoundExceptions.class)
-    public String handleOrderNotFoundExceptions(OrderNotFoundExceptions orderNotFoundExceptions) {
-        return orderNotFoundExceptions.getMessage();
+    public ResponseEntity<String> handleOrderNotFoundExceptions(OrderNotFoundExceptions orderNotFoundExceptions) {
+        return ResponseEntity.ok(orderNotFoundExceptions.getMessage());
     }
 }
