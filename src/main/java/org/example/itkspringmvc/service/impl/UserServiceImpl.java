@@ -2,14 +2,12 @@ package org.example.itkspringmvc.service.impl;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.example.itkspringmvc.dto.order.OrderCreateDto;
 import org.example.itkspringmvc.dto.order.OrderResponse;
 import org.example.itkspringmvc.dto.user.UserCreateDto;
 import org.example.itkspringmvc.dto.user.UserPatchDto;
 import org.example.itkspringmvc.dto.user.UserResponseDto;
 import org.example.itkspringmvc.exceptions.UserNotFoundExceptions;
 import org.example.itkspringmvc.mapper.UserMapper;
-import org.example.itkspringmvc.model.Orders;
 import org.example.itkspringmvc.model.Users;
 import org.example.itkspringmvc.repository.UserRepository;
 import org.example.itkspringmvc.service.OrderService;
