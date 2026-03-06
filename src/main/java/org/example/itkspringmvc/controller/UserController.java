@@ -20,6 +20,11 @@ import org.springframework.data.domain.Pageable;
 public class UserController {
     private final UserService userService;
 
+    @GetMapping("/home")
+    public ResponseEntity<String> home() {
+        return ResponseEntity.ok("home");
+    }
+
     @PostMapping("/create")
     public ResponseEntity<UserResponseDto> create(@Validated @RequestBody UserCreateDto userCreateDto ) {
         UserResponseDto user = userService.createUser(userCreateDto);
