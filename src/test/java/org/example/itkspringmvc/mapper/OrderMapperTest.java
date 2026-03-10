@@ -5,7 +5,7 @@ import org.example.itkspringmvc.dto.user.UserPatchDto;
 import org.example.itkspringmvc.dto.user.UserPutDto;
 import org.example.itkspringmvc.dto.user.UserResponseDto;
 import org.example.itkspringmvc.model.Orders;
-import org.example.itkspringmvc.model.Users;
+import org.example.itkspringmvc.model.UserEntity;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -22,7 +22,7 @@ class OrderMapperTest {
 
     @Test
     void orderToOrderResponse_ShouldMapCorrectly() {
-        Users user = new Users().setId(1L).setName("John").setEmail("igor@yandex.ru");
+        UserEntity user = new UserEntity().setId(1L).setName("John").setEmail("igor@yandex.ru");
         Orders order = new Orders().setId(100L).setUser(user);
 
         OrderResponse response = orderMapper.orderToOrderResponse(order);
@@ -37,7 +37,7 @@ class OrderMapperTest {
         dto.setUsername("John");
         dto.setEmail("igor@yandex.ru");
 
-        Users user = orderMapper.userPatchDtoToUser(dto);
+        UserEntity user = orderMapper.userPatchDtoToUser(dto);
 
         assertThat(user.getName()).isEqualTo("John");
         assertThat(user.getEmail()).isEqualTo("igor@yandex.ru");
@@ -49,9 +49,9 @@ class OrderMapperTest {
         dto.setUsername(null);
         dto.setEmail("igor@yandex.ru");
 
-        Users user = orderMapper.userPatchDtoToUser(dto);
+        UserEntity user = orderMapper.userPatchDtoToUser(dto);
 
-        assertThat(user.getName()).isNull(); // так как маппер создаёт нового пользователя и не устанавливает имя
+        assertThat(user.getName()).isNull();
         assertThat(user.getEmail()).isEqualTo("igor@yandex.ru");
     }
 
@@ -61,7 +61,7 @@ class OrderMapperTest {
         dto.setUsername("John");
         dto.setEmail("igor@yandex.ru");
 
-        Users user = orderMapper.userPutDtoToUser(dto);
+        UserEntity user = orderMapper.userPutDtoToUser(dto);
 
         assertThat(user.getName()).isEqualTo("John");
         assertThat(user.getEmail()).isEqualTo("igor@yandex.ru");
@@ -69,7 +69,7 @@ class OrderMapperTest {
 
     @Test
     void userToUserResponseDto_ShouldMapCorrectly() {
-        Users user = new Users().setId(1L).setName("John").setEmail("igor@yandex.ru");
+        UserEntity user = new UserEntity().setId(1L).setName("John").setEmail("igor@yandex.ru");
 
         UserResponseDto dto = orderMapper.userToUserResponseDto(user);
 

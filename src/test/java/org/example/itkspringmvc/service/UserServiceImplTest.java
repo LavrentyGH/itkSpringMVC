@@ -6,7 +6,7 @@ import org.example.itkspringmvc.dto.user.UserPatchDto;
 import org.example.itkspringmvc.dto.user.UserResponseDto;
 import org.example.itkspringmvc.exceptions.UserNotFoundExceptions;
 import org.example.itkspringmvc.mapper.UserMapper;
-import org.example.itkspringmvc.model.Users;
+import org.example.itkspringmvc.model.UserEntity;
 import org.example.itkspringmvc.repository.UserRepository;
 import org.example.itkspringmvc.service.impl.UserServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
@@ -42,12 +42,12 @@ class UserServiceImplTest {
     @InjectMocks
     private UserServiceImpl userService;
 
-    private Users user;
+    private UserEntity user;
     private UserResponseDto userResponseDto;
 
     @BeforeEach
     void setUp() {
-        user = new Users().setId(1L).setName("John").setEmail("igor@yandex.ru");
+        user = new UserEntity().setId(1L).setName("John").setEmail("igor@yandex.ru");
         userResponseDto = new UserResponseDto().setId(1L).setUsername("John").setEmail("igor@yandex.ru");
     }
 
@@ -97,7 +97,7 @@ class UserServiceImplTest {
     @Test
     void getUsersWithoutOrder_ShouldReturnPageOfUsers() {
         Pageable pageable = PageRequest.of(0, 10);
-        Page<Users> usersPage = new PageImpl<>(List.of(user), pageable, 1);
+        Page<UserEntity> usersPage = new PageImpl<>(List.of(user), pageable, 1);
         when(userRepository.findAll(pageable)).thenReturn(usersPage);
         when(userMapper.userToUserResponseDto(user)).thenReturn(userResponseDto);
 
@@ -115,8 +115,6 @@ class UserServiceImplTest {
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
         when(userMapper.userToUserResponseDto(user)).thenReturn(userResponseDto);
-        // userMapper.userPatchDtoToUser обновляет переданный объект, ничего не возвращая (void в текущей реализации)
-        // В текущем коде метод возвращает Users, но мы его не используем. Для теста просто вызовем.
         when(userMapper.userPatchDtoToUser(user, patchDto)).thenReturn(user);
 
         UserResponseDto result = userService.patchUser(patchDto);

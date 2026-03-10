@@ -24,7 +24,7 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional
     public OrderResponse create(OrderCreateDto orderCreateDto) {
-        Orders order = new Orders().setUser(orderCreateDto.getUsers());
+        Orders order = new Orders().setUser(orderCreateDto.getUserEntity());
         orderRepository.save(order);
         return orderMapper.orderToOrderResponse(order);
     }

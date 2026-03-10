@@ -8,7 +8,7 @@ import org.example.itkspringmvc.dto.user.UserPatchDto;
 import org.example.itkspringmvc.dto.user.UserResponseDto;
 import org.example.itkspringmvc.exceptions.UserNotFoundExceptions;
 import org.example.itkspringmvc.mapper.UserMapper;
-import org.example.itkspringmvc.model.Users;
+import org.example.itkspringmvc.model.UserEntity;
 import org.example.itkspringmvc.repository.UserRepository;
 import org.example.itkspringmvc.service.OrderService;
 import org.example.itkspringmvc.service.UserService;
@@ -29,14 +29,14 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public UserResponseDto createUser(@Valid @RequestBody UserCreateDto userCreateDto){
-        Users user = userMapper.userCreateDtoToUser(userCreateDto);
+        UserEntity user = userMapper.userCreateDtoToUser(userCreateDto);
         userRepository.save(user);
             return userMapper.userToUserResponseDto(user);
     }
 
     @Override
     public UserResponseDto getUserWithOrder(Long id, Pageable pageable) {
-        Users user = getUsersById(id);
+        UserEntity user = getUsersById(id);
         Page<OrderResponse> ordersPage = orderService.getAllOrdersByUser(user.getId(), Pageable.ofSize(10));
         UserResponseDto responseDto = userMapper.userToUserResponseDto(user);
         responseDto.setOrders(ordersPage.getContent());
@@ -51,7 +51,7 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public @Nullable UserResponseDto patchUser(UserPatchDto userPatchDto) {
-        Users user = getUsersById(userPatchDto.getId());
+        UserEntity user = getUsersById(userPatchDto.getId());
         userMapper.userPatchDtoToUser(user, userPatchDto);
         return userMapper.userToUserResponseDto(user);
     }
@@ -62,7 +62,7 @@ public class UserServiceImpl implements UserService {
         userRepository.deleteById(id);
     }
 
-    private Users getUsersById (Long id) {
+    private UserEntity getUsersById (Long id) {
         return userRepository.findById(id).orElseThrow(() -> new UserNotFoundExceptions("User Not Found"));
     }
 }

@@ -5,7 +5,7 @@ import org.example.itkspringmvc.dto.user.UserPatchDto;
 import org.example.itkspringmvc.dto.user.UserPutDto;
 import org.example.itkspringmvc.dto.user.UserResponseDto;
 import org.example.itkspringmvc.model.Orders;
-import org.example.itkspringmvc.model.Users;
+import org.example.itkspringmvc.model.UserEntity;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -21,20 +21,20 @@ public class OrderMapper {
 //                .setId(order.getId());
 //    }
 
-    public Users userPatchDtoToUser(UserPatchDto dto) {
-        Users user = new Users();
+    public UserEntity userPatchDtoToUser(UserPatchDto dto) {
+        UserEntity user = new UserEntity();
         if (dto.getUsername() != null) user.setName(dto.getUsername());
         if (dto.getEmail() != null) user.setEmail(dto.getEmail());
         return user;
     }
 
-    public Users userPutDtoToUser(UserPutDto userPutDto) {
-        return new Users()
+    public UserEntity userPutDtoToUser(UserPutDto userPutDto) {
+        return new UserEntity()
                 .setName(userPutDto.getUsername())
                 .setEmail(userPutDto.getEmail());
     }
 
-    public UserResponseDto userToUserResponseDto(Users user) {
+    public UserResponseDto userToUserResponseDto(UserEntity user) {
         return new UserResponseDto()
                 .setId(user.getId())
                 .setUsername(user.getName())

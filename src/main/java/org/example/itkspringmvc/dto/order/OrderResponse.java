@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonView;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
-import org.example.itkspringmvc.model.Users;
+import org.example.itkspringmvc.model.UserEntity;
 import org.example.itkspringmvc.views.Views;
 
 @Getter
@@ -14,5 +14,5 @@ public class OrderResponse {
     @JsonView(Views.OrderSummary.class)
     private Long id;
     @JsonView(Views.OrderDetails.class)
-    private Users user;
+    private UserEntity user;
 }

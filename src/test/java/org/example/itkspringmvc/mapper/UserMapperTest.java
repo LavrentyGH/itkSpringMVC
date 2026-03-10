@@ -4,7 +4,7 @@ import org.example.itkspringmvc.dto.user.UserCreateDto;
 import org.example.itkspringmvc.dto.user.UserPatchDto;
 import org.example.itkspringmvc.dto.user.UserPutDto;
 import org.example.itkspringmvc.dto.user.UserResponseDto;
-import org.example.itkspringmvc.model.Users;
+import org.example.itkspringmvc.model.UserEntity;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -25,7 +25,7 @@ class UserMapperTest {
         dto.setName("John");
         dto.setEmail("igor@yandex.ru");
 
-        Users user = userMapper.userCreateDtoToUser(dto);
+        UserEntity user = userMapper.userCreateDtoToUser(dto);
 
         assertThat(user.getName()).isEqualTo("John");
         assertThat(user.getEmail()).isEqualTo("igor@yandex.ru");
@@ -33,12 +33,12 @@ class UserMapperTest {
 
     @Test
     void userPatchDtoToUser_ShouldUpdateExistingUser() {
-        Users user = new Users().setName("Old").setEmail("old@example.com");
+        UserEntity user = new UserEntity().setName("Old").setEmail("old@example.com");
         UserPatchDto dto = new UserPatchDto();
         dto.setUsername("New");
         dto.setEmail("new@example.com");
 
-        Users updated = userMapper.userPatchDtoToUser(user, dto);
+        UserEntity updated = userMapper.userPatchDtoToUser(user, dto);
 
         assertThat(updated.getName()).isEqualTo("New");
         assertThat(updated.getEmail()).isEqualTo("new@example.com");
@@ -46,7 +46,7 @@ class UserMapperTest {
 
     @Test
     void userPatchDtoToUser_ShouldNotChangeNullFields() {
-        Users user = new Users().setName("Old").setEmail("old@example.com");
+        UserEntity user = new UserEntity().setName("Old").setEmail("old@example.com");
         UserPatchDto dto = new UserPatchDto();
         dto.setUsername(null);
         dto.setEmail("new@example.com");
@@ -63,7 +63,7 @@ class UserMapperTest {
         dto.setUsername("John");
         dto.setEmail("igor@yandex.ru");
 
-        Users user = userMapper.userPutDtoToUser(dto);
+        UserEntity user = userMapper.userPutDtoToUser(dto);
 
         assertThat(user.getName()).isEqualTo("John");
         assertThat(user.getEmail()).isEqualTo("igor@yandex.ru");
@@ -71,7 +71,7 @@ class UserMapperTest {
 
     @Test
     void userToUserResponseDto_ShouldMapCorrectly() {
-        Users user = new Users().setId(1L).setName("John").setEmail("igor@yandex.ru");
+        UserEntity user = new UserEntity().setId(1L).setName("John").setEmail("igor@yandex.ru");
 
         UserResponseDto dto = userMapper.userToUserResponseDto(user);
 

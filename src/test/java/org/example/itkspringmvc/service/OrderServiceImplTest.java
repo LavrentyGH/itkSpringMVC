@@ -6,7 +6,7 @@ import org.example.itkspringmvc.dto.order.OrdersPatchDto;
 import org.example.itkspringmvc.exceptions.OrderNotFoundExceptions;
 import org.example.itkspringmvc.mapper.OrderMapper;
 import org.example.itkspringmvc.model.Orders;
-import org.example.itkspringmvc.model.Users;
+import org.example.itkspringmvc.model.UserEntity;
 import org.example.itkspringmvc.repository.OrderRepository;
 import org.example.itkspringmvc.repository.UserRepository;
 import org.example.itkspringmvc.service.impl.OrderServiceImpl;
@@ -44,13 +44,13 @@ class OrderServiceImplTest {
     @InjectMocks
     private OrderServiceImpl orderService;
 
-    private Users user;
+    private UserEntity user;
     private Orders order;
     private OrderResponse orderResponse;
 
     @BeforeEach
     void setUp() {
-        user = new Users().setId(1L).setName("John").setEmail("igor@yandex.ru");
+        user = new UserEntity().setId(1L).setName("John").setEmail("igor@yandex.ru");
         order = new Orders().setId(100L).setUser(user);
         orderResponse = new OrderResponse().setId(100L).setUser(user);
     }
@@ -58,7 +58,7 @@ class OrderServiceImplTest {
     @Test
     void createOrder_ShouldSaveAndReturnOrder() {
         OrderCreateDto createDto = new OrderCreateDto();
-        createDto.setUsers(user);
+        createDto.setUserEntity(user);
 
         Orders newOrder = new Orders().setUser(user);
         when(orderRepository.save(any(Orders.class))).thenReturn(order);

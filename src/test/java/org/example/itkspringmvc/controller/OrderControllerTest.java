@@ -4,11 +4,14 @@ import org.example.itkspringmvc.dto.order.OrderCreateDto;
 import org.example.itkspringmvc.dto.order.OrderResponse;
 import org.example.itkspringmvc.dto.order.OrdersPatchDto;
 import org.example.itkspringmvc.exceptions.OrderNotFoundExceptions;
-import org.example.itkspringmvc.model.Users;
+import org.example.itkspringmvc.model.UserEntity;
+import org.example.itkspringmvc.security.JWTUtils;
+import org.example.itkspringmvc.security.OurUserDetailedService;
 import org.example.itkspringmvc.service.OrderService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -22,6 +25,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(OrderController.class)
+@AutoConfigureMockMvc(addFilters = false)
 class OrderControllerTest {
 
     @Autowired
@@ -31,14 +35,20 @@ class OrderControllerTest {
     private ObjectMapper objectMapper;
 
     @MockitoBean
+    private JWTUtils jwtUtils;
+
+    @MockitoBean
+    private OurUserDetailedService ourUserDetailedService;
+
+    @MockitoBean
     private OrderService orderService;
 
     @Test
     void createOrder_ShouldReturnCreatedOrder() throws Exception {
-        Users user = new Users().setId(1L).setName("John").setEmail("igor@yandex.ru");
+        UserEntity user = new UserEntity().setId(1L).setName("John").setEmail("igor@yandex.ru");
         OrderCreateDto createDto = new OrderCreateDto();
 
-        createDto.setUsers(user);
+        createDto.setUserEntity(user);
 
         OrderResponse response = new OrderResponse()
                 .setId(100L)
@@ -59,7 +69,7 @@ class OrderControllerTest {
     @Test
     void getOrderById_ShouldApplyOrderDetailsView() throws Exception {
         Long orderId = 200L;
-        Users user = new Users().setId(1L).setName("John").setEmail("igor@yandex.ru");
+        UserEntity user = new UserEntity().setId(1L).setName("John").setEmail("igor@yandex.ru");
         OrderResponse response = new OrderResponse()
                 .setId(orderId)
                 .setUser(user);
@@ -76,7 +86,7 @@ class OrderControllerTest {
 
     @Test
     void updateOrder_ShouldReturnUpdatedOrder() throws Exception {
-        Users user = new Users().setId(1L).setName("John").setEmail("igor@yandex.ru");
+        UserEntity user = new UserEntity().setId(1L).setName("John").setEmail("igor@yandex.ru");
         OrdersPatchDto patchDto = new OrdersPatchDto();
         patchDto.setId(300L);
         patchDto.setUser(user);

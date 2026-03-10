@@ -4,9 +4,12 @@ import org.example.itkspringmvc.dto.user.UserCreateDto;
 import org.example.itkspringmvc.dto.user.UserPatchDto;
 import org.example.itkspringmvc.dto.user.UserResponseDto;
 import org.example.itkspringmvc.exceptions.UserNotFoundExceptions;
+import org.example.itkspringmvc.security.JWTUtils;
+import org.example.itkspringmvc.security.OurUserDetailedService;
 import org.example.itkspringmvc.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -27,6 +30,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(UserController.class)
+@AutoConfigureMockMvc(addFilters = false)
 @EnableSpringDataWebSupport(pageSerializationMode = EnableSpringDataWebSupport.PageSerializationMode.VIA_DTO)
 class UserControllerTest {
 
@@ -35,6 +39,12 @@ class UserControllerTest {
 
     @Autowired
     private ObjectMapper objectMapper;
+
+    @MockitoBean
+    private JWTUtils jwtUtils;
+
+    @MockitoBean
+    private OurUserDetailedService ourUserDetailedService;
 
     @MockitoBean
     private UserService userService;

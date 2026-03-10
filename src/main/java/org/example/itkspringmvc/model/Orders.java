@@ -17,5 +17,5 @@ public class Orders {
     private Long id;
     @ManyToOne
     @OnDelete(action = OnDeleteAction.CASCADE)
-    private Users user;
+    private UserEntity user;
 }
