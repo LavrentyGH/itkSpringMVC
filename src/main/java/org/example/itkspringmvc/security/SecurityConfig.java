@@ -1,11 +1,9 @@
 package org.example.itkspringmvc.security;
 
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.annotation.Order;
-import org.springframework.security.authentication.AuthenticationManager;
+ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -16,7 +14,6 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter;
 
 import static org.springframework.security.config.Customizer.withDefaults;
 
@@ -26,20 +23,12 @@ import static org.springframework.security.config.Customizer.withDefaults;
 public class SecurityConfig {
 
     private final OurUserDetailedService ourUserDetailedService;
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+    private final LoggingFilter loggingFilter;
+
 
     @Bean
-    @Order(-120)
-    public JwtAuthenticationFilter jwtAuthenticationFilter(
-            JWTUtils jwtUtils,
-            OurUserDetailedService ourUserDetailedService
-    ) {
-        return new JwtAuthenticationFilter(jwtUtils, ourUserDetailedService);
-    }
-
-    @Bean
-    public SecurityFilterChain securityFilterChain (HttpSecurity http,
-                                                    LoggingFilter loggingFilter,
-                                                    JwtAuthenticationFilter jwtAuthenticationFilter) throws Exception {
+    public SecurityFilterChain securityFilterChain (HttpSecurity http) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(authorizeRequests -> authorizeRequests
@@ -48,8 +37,8 @@ public class SecurityConfig {
                 )
                 .httpBasic(withDefaults())
                 .redirectToHttps(withDefaults())
-                .addFilterBefore(loggingFilter, WebAsyncManagerIntegrationFilter.class)
-                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(loggingFilter, JwtAuthenticationFilter.class);
         return http.build();
     }
 
